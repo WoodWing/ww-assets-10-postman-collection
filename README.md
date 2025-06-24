@@ -1,4 +1,4 @@
-# ww-swivle-postman-collection
+# ww-assets-10-postman-collection
 # Introduction
 
 This is a Postman collection for working with WoodWing Swivle. The collection itself contains all of the available API calls. The goal of the collection is to provide users a tool that helps a developer understand the API calls that Swivle has and allow the user to quickly see those calls working. 
