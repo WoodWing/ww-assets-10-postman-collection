@@ -26,7 +26,7 @@ Please note that to use this collection you will need to create your Environment
 
 The relationship between the Collection and the Environments is particularly helpful. Environments allows us to create variables, attach values to the variables and then pass the variable value(s) to subsequent calls. The variables can be used calling each individual call within the collection or you can set up a Flow to use them.
 
-In our environment, named 'WoodWing Swivle', we have a variety of variables:
+In our environment, named 'WoodWing Assets 10', we have a variety of variables:
 
 - **apiUrl**: The base URL of your Assets API region (e.g. `https://api-eu-west-1.swivle.com`). Used as the host for every request: `{{apiUrl}}/api/...`
 - **uploadUrl**: The presigned upload URL returned by "Create Asset Placeholder". Automatically populated by that request's test script. Used as the full request URL for "Put Asset using UploadURL".
