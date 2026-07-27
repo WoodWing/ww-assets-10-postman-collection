@@ -102,7 +102,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"authToken\": \"your.auth.token valid for 30 minutes\",\n  \"expires\": \"2018-04-01T18:25:43.511Z\"\n}"
+							"body": "{\n  \"authToken\": \"your.auth.token valid for 30 minutes\",\n  \"expires\": \"2026-07-27T13:25:27.861Z\",\n  \"apiKeyLabel\": \"your-api-key-label\"\n}"
 						}
 					]
 				}
@@ -139,7 +139,62 @@
 									]
 								}
 							},
-							"response": []
+							"response": [
+								{
+									"name": "Successful asset placeholder creation",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"assetPath\": \"/Demo Zone/Postman/placeholder-10.jpg\",\n  \"autoRename\": true,\n  \"metadata\": {\n      \"tags\":\"Postman\"\n  },\n  \"metadataToReturn\": [\n    \"tags\"\n  ],\n  \"normalizeAssetPath\": true,\n  \"normalizePath\": true\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{apiUrl}}/api/asset",
+											"host": [
+												"{{apiUrl}}"
+											],
+											"path": [
+												"api",
+												"asset"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": \"01kyhtf0pn5jct33fmsq0sjhmn\",\n  \"metadata\": {\n    \"tags\": [\n      \"Postman\"\n    ]\n  },\n  \"uploadUrl\": \"https://tenant-file-service-originals-us-east-1.s3.amazonaws.com/{tenant}/{bucket-path}/{assetId}/1/asset-{timestamp}-{random}?X-Amz-Security-Token=...&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=...&X-Amz-SignedHeaders=host&X-Amz-Credential=...&X-Amz-Expires=86400&X-Amz-Signature=...\",\n  \"type\": \"Asset\"\n}"
+								}
+							],
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Asset placeholder created\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"const jsonData = pm.response.json();",
+											"pm.environment.set(\"assetId\", jsonData.id);",
+											"pm.environment.set(\"uploadUrl\", jsonData.uploadUrl);"
+										]
+									}
+								}
+							]
 						},
 						{
 							"name": "Put Asset using UploadURL",
@@ -487,7 +542,61 @@
 							]
 						}
 					},
-					"response": []
+					"response": [
+						{
+							"name": "Successful collection creation",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"autoRename\": true,\n  \"childAssetIds\": [\n    \"\"\n  ],\n  \"folderPath\": \"/Demo Zone/Postman/\",\n  \"metadata\": {\n      \"tags\":\"Created via Postman\"\n  },\n  \"metadataToReturn\": [\n    \"tags\"\n  ],\n  \"name\": \"MyCollection\",\n  \"normalizePath\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{apiUrl}}/api/collection",
+									"host": [
+										"{{apiUrl}}"
+									],
+									"path": [
+										"api",
+										"collection"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"01kyhthb4qx9mecq72d5gp7asq\",\n  \"type\": \"Collection\",\n  \"metadata\": {\n    \"assetCreated\": \"2026-07-27T12:59:28.278Z\",\n    \"extension\": \"collection\",\n    \"assetCreator\": \"apikey:your-api-key-label\",\n    \"versionETag\": 1,\n    \"thumbnailState\": \"no\",\n    \"contentETag\": 1,\n    \"checkedOutModifiedFields\": [\n      \"tags\"\n    ],\n    \"assetModified\": \"2026-07-27T12:59:28.278Z\",\n    \"versionNumber\": 1,\n    \"tags\": [\n      \"Created via Postman\"\n    ],\n    \"assetType\": \"collection\",\n    \"folderPath\": \"/Demo Zone/PostmanTest\",\n    \"assetDomain\": \"container\",\n    \"assetModifier\": \"apikey:your-api-key-label\",\n    \"filename\": \"MyCollection.collection\",\n    \"assetPath\": \"/Demo Zone/PostmanTest/MyCollection.collection\",\n    \"previewState\": \"no\",\n    \"name\": \"MyCollection\",\n    \"viewCount\": 0,\n    \"autoRenameNumber\": 0,\n    \"baseName\": \"MyCollection\",\n    \"downloadCount\": 0,\n    \"previewETag\": 1\n  }\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Collection created\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.environment.set(\"collectionId\", jsonData.id);"
+								]
+							}
+						}
+					]
 				},
 				{
 					"name": "Retrieve Collection by Id",
@@ -697,7 +806,61 @@
 							]
 						}
 					},
-					"response": []
+					"response": [
+						{
+							"name": "Successful folder creation",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"folderPath\": \"/Demo Zone/Postman/My New Folder\",\n  \"normalizePath\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{apiUrl}}/api/folder",
+									"host": [
+										"{{apiUrl}}"
+									],
+									"path": [
+										"api",
+										"folder"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": \"01kyhtkpv6s0c3ee8jhdmtm4jy\",\n  \"type\": \"Folder\",\n  \"metadata\": {\n    \"folderPath\": \"/Demo Zone/Postman\",\n    \"assetDomain\": \"generic\",\n    \"extension\": null,\n    \"filename\": \"My New Folder2\",\n    \"assetPath\": \"/Demo Zone/Postman/My New Folder2\",\n    \"name\": \"My New Folder2\",\n    \"contentETag\": 1,\n    \"autoRenameNumber\": 0,\n    \"baseName\": \"My New Folder2\",\n    \"assetType\": \"unknown\"\n  },\n  \"path\": \"/Demo Zone/Postman/My New Folder2\",\n  \"folderPath\": \"/Demo Zone/Postman\",\n  \"name\": \"My New Folder2\"\n}"
+						}
+					],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Folder created\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.environment.set(\"folderId\", jsonData.id);"
+								]
+							}
+						}
+					]
 				},
 				{
 					"name": "Retrieve Folder by Path",
