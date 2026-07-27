@@ -3,12 +3,12 @@
 
 This is a Postman collection for working with WoodWing Assets (formerly Swivle). The collection itself contains all of the available API calls. The goal of the collection is to provide users a tool that helps a developer understand the API calls that Assets has and allow the user to quickly see those calls working.
 
-This collection goes hand in hand with the API documentation that is provided along with Assets 10.
+This collection goes hand in hand with the API documentation that is provided along with Assets.
 
 That includes the following:
 
 1. The Assets 10 REST API documentation located [here.](https://helpcenter.woodwing.com/hc/en-us/articles/29473929304849-The-Assets-10-REST-API)
-2. The Assets 10 API reference. Note that reference link is located in the 'API' menu in the management console of Assets 10, or directly at [https://api.swivle.com](https://api.swivle.com/).
+2. The Assets API reference. Note that reference link is located in the 'API' menu in the management console of Assets, or directly at [https://api.swivle.com](https://api.swivle.com/).
 
 In some cases we have added parameters to the calls so that they may be more useful as a starting point.
 
@@ -29,14 +29,18 @@ The relationship between the Collection and the Environments is particularly hel
 In our environment, named 'WoodWing Swivle', we have a variety of variables:
 
 - **apiUrl**: The base URL of your Assets API region (e.g. `https://api-eu-west-1.swivle.com`). Used as the host for every request: `{{apiUrl}}/api/...`
-- **uploadUrl**: The presigned upload URL returned by "Create Asset Placeholder". Used as the full request URL for "Put Asset using UploadURL".
+- **uploadUrl**: The presigned upload URL returned by "Create Asset Placeholder". Automatically populated by that request's test script. Used as the full request URL for "Put Asset using UploadURL".
 - **apiKey**: Your Assets API key from the Management Console. Used in the body of `api-key-login` to obtain an auth token.
-- **authToken**: The short-lived token returned by `api-key-login` (valid ~30 minutes). Automatically populated by that request's test script — no need to set it manually. Used as the collection-level Bearer auth for every other request.
-- **assetId**: The ID of an asset, used in the URL path (and occasionally the body) of asset-related calls.
-- **collectionId**: The ID of a collection, used in the URL path of collection-related calls.
-- **folderId**: The ID of a folder, used in the URL path of folder-related calls.
+- **authToken**: The short-lived token returned by `api-key-login` (valid ~30 minutes). Automatically populated by that request's test script. Used as the collection-level Bearer auth for every other request.
+- **assetId**: The ID of an asset. Automatically populated by "Create Asset Placeholder"'s test script. Used in the URL path (and occasionally the body) of asset-related calls.
+- **collectionId**: The ID of a collection. Automatically populated by "Create Collection"'s test script. Used in the URL path of collection-related calls.
+- **folderId**: The ID of a folder. Automatically populated by "Create a Folder"'s test script. Used in the URL path of folder-related calls.
 
-Run `api-key-login` first with a selected environment — it will populate `authToken` for you automatically, and every other request in the collection inherits that Bearer token.
+None of these need to be set by hand once you've selected an environment — running the "create" requests in order populates the whole chain automatically:
+
+`api-key-login` → `authToken` → `Create Asset Placeholder` → `assetId` + `uploadUrl` → `Create Collection` → `collectionId` → `Create a Folder` → `folderId`
+
+Every other request in the collection inherits `authToken` via collection-level auth and reads the ID variables directly from the environment, so once you've run through the chain once, you can call any other request in any order against the same test asset/collection/folder without further setup.
 
 # List of calls within the collection
 
@@ -87,3 +91,4 @@ Sharelinks
 1. v0.1 - Initial release of the collection
 2. v0.2 - Added an environment file to the repository. Updated information about the variables needed for the environment.
 3. v0.3 - Cleanup pass: fixed a leftover request body on "Delete a Folder", renamed a mis-copied "Search" request, removed a hardcoded personal file path, corrected several copy-pasted request descriptions, moved auth to the collection level (Bearer `{{authToken}}`) so it only needs to be set in one place, added a test script to `api-key-login` that auto-populates `{{authToken}}`, regrouped "Manage Assets" into consistent sub-folders, renamed the `Swivle API URL` variable to `apiUrl`, fixed an unencoded query parameter on "Search", added a verified example response to `api-key-login`, and corrected variable and naming inaccuracies in this README.
+4. v0.4 - Added test scripts to "Create Asset Placeholder" (auto-populates `assetId` and `uploadUrl`), "Create Collection" (auto-populates `collectionId`), and "Create a Folder" (auto-populates `folderId`), so the full create → use chain requires no manual copying of IDs between requests. Added verified example responses to all three (with tenant-identifying and credential values replaced by placeholders). Updated this README to document the auto-population chain.
