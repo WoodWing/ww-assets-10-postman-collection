@@ -465,7 +465,10 @@
 										"exec": [
 											"// The example query needs an assetId. Without one, stop here instead of sending a bulk update with an incomplete query.",
 											"if (pm.request.body.raw.includes(\"{{assetId}}\") && !pm.variables.get(\"assetId\")) {",
-											"    throw new Error(\"assetId is empty. Run 'Create Asset Placeholder' first, or change the query.\");",
+											"    pm.test(\"assetId is empty: run 'Create Asset Placeholder' first, or change the query\", function () {",
+											"        pm.expect.fail(\"The request was not sent.\");",
+											"    });",
+											"    pm.execution.skipRequest();",
 											"}"
 										]
 									}
@@ -477,6 +480,10 @@
 										"exec": [
 											"pm.test(\"Bulk update completed\", function () {",
 											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"The query matched at least one item\", function () {",
+											"    pm.expect(pm.response.json().processedCount).to.be.above(0);",
 											"});",
 											"",
 											"// Failed items do not change the status code; they are only counted in errorCount.",
