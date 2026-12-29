@@ -466,8 +466,10 @@
 											"// The example query needs an assetId. Without one, stop here instead of sending a bulk update with an incomplete query.",
 											"if (pm.request.body.raw.includes(\"{{assetId}}\") && !pm.variables.get(\"assetId\")) {",
 											"    pm.test(\"assetId is empty: run 'Create Asset Placeholder' first, or change the query\", function () {",
-											"        pm.expect.fail(\"The request was not sent.\");",
+											"        pm.expect.fail(\"No query was sent, so nothing was updated.\");",
 											"    });",
+											"    // Newman before 6.1.0 has no skipRequest and sends the request anyway, so remove the query first.",
+											"    pm.request.body.raw = \"{}\";",
 											"    pm.execution.skipRequest();",
 											"}"
 										]
@@ -499,7 +501,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"q\": \"id:{{assetId}}\",\n  \"metadata\": {\n    \"tags\": \"+Bulk updated via Postman\"\n  }\n}",
+									"raw": "{\n  \"q\": \"id:\\\"{{assetId}}\\\"\",\n  \"metadata\": {\n    \"tags\": \"+Bulk updated via Postman\"\n  }\n}",
 									"options": {
 										"raw": {
 											"language": "json"
