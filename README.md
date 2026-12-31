@@ -61,6 +61,7 @@ Manage Assets
 - Modify Assets
   - Copy Asset
   - Update Asset Metadata
+  - Update Metadata by Query
   - Move Asset
 - Delete Assets
   - Delete Asset by Id
@@ -92,3 +93,4 @@ Sharelinks
 2. v0.2 - Added an environment file to the repository. Updated information about the variables needed for the environment.
 3. v0.3 - Cleanup pass: fixed a leftover request body on "Delete a Folder", renamed a mis-copied "Search" request, removed a hardcoded personal file path, corrected several copy-pasted request descriptions, moved auth to the collection level (Bearer `{{authToken}}`) so it only needs to be set in one place, added a test script to `api-key-login` that auto-populates `{{authToken}}`, regrouped "Manage Assets" into consistent sub-folders, renamed the `Swivle API URL` variable to `apiUrl`, fixed an unencoded query parameter on "Search", added a verified example response to `api-key-login`, and corrected variable and naming inaccuracies in this README.
 4. v0.4 - Added test scripts to "Create Asset Placeholder" (auto-populates `assetId` and `uploadUrl`), "Create Collection" (auto-populates `collectionId`), and "Create a Folder" (auto-populates `folderId`), so the full create → use chain requires no manual copying of IDs between requests. Added verified example responses to all three (with tenant-identifying and credential values replaced by placeholders). Updated this README to document the auto-population chain.
+5. v0.5 - Added "Update Metadata by Query" (`POST /api/asset/metadata`), which applies one metadata update to every asset and collection matching a query. The example only matches the asset in `assetId`, and the request is skipped while the example query is used and `assetId` is empty. Skipping needs Newman 6.1.0 or later; older versions send the request without a query, so it updates nothing.

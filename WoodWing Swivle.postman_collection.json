@@ -456,6 +456,74 @@
 							"response": []
 						},
 						{
+							"name": "Update Metadata by Query",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"// The example query needs an assetId. Without one, stop here instead of sending a bulk update with an incomplete query.",
+											"if (pm.request.body.raw.includes(\"{{assetId}}\") && !pm.variables.get(\"assetId\")) {",
+											"    pm.test(\"assetId is empty: run 'Create Asset Placeholder' first, or change the query\", function () {",
+											"        pm.expect.fail(\"No query was sent, so nothing was updated.\");",
+											"    });",
+											"    // Newman before 6.1.0 has no skipRequest and sends the request anyway, so remove the query first.",
+											"    pm.request.body.raw = \"{}\";",
+											"    pm.execution.skipRequest();",
+											"}"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Bulk update completed\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"The query matched at least one item\", function () {",
+											"    pm.expect(pm.response.json().processedCount).to.be.above(0);",
+											"});",
+											"",
+											"// Failed items do not change the status code; they are only counted in errorCount.",
+											"pm.test(\"No items failed\", function () {",
+											"    pm.expect(pm.response.json().errorCount).to.eql(0);",
+											"});"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"q\": \"id:\\\"{{assetId}}\\\"\",\n  \"metadata\": {\n    \"tags\": \"+Bulk updated via Postman\"\n  }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{apiUrl}}/api/asset/metadata",
+									"host": [
+										"{{apiUrl}}"
+									],
+									"path": [
+										"api",
+										"asset",
+										"metadata"
+									]
+								},
+								"description": "Use this call to apply the same metadata update to every asset and collection that matches a query.\n\n**This changes everything the query matches, including collections.** Run the \"Search\" request with the same query and `types=Asset,Collection` first to see what will be updated. The example only matches the asset in `{{assetId}}`.\n\n- `q`: the search query, for example `tags:House`.\n- `metadata`: the fields to update. For tags, a `+` prefix adds and a `-` prefix removes a value, for example `\"tags\": \"+Beach,-House\"`.\n\nThe request is rejected when the query matches more than 1000 items.\n\nThe response is returned once all items are processed. `processedCount` includes the items that failed; `errorCount` is the number that failed. The response does not say which items failed."
+							},
+							"response": []
+						},
+						{
 							"name": "Move Asset",
 							"request": {
 								"method": "POST",
